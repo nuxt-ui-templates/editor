@@ -1,7 +1,14 @@
 import { createError, defineEventHandler, readBody } from 'nuxt/server'
 import { streamText, createTextStreamResponse } from 'ai'
+import { checkBotId } from 'botid/server'
 
 export default defineEventHandler(async (event) => {
+  // BotID only runs on Vercel, it needs the deployment's OIDC token
+  const { isBot } = process.env.VERCEL ? await checkBotId() : { isBot: false }
+  if (isBot) {
+    throw createError({ status: 403, message: 'Forbidden' })
+  }
+
   const { prompt, mode, language } = await readBody<{ prompt?: string, mode?: string, language?: string }>(event)
   if (!prompt) {
     throw createError({ status: 400, message: 'Prompt is required' })
