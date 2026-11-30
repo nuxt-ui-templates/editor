@@ -4,7 +4,8 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     '@nuxt/ui',
     '@nuxthub/core',
-    'nuxt-csurf'
+    'nuxt-csurf',
+    'botid/nuxt'
   ],
 
   devtools: {
